@@ -128,7 +128,7 @@ export default function StoreOverlays() {
                 {cart.map((item) => (
                   <div key={item.variantId} className="cart-drawer-item">
                     <Link href={`/products/${item.handle}`} onClick={closeCart}>
-                      <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+                      <img src={item.image} alt={item.title} width={800} height={1000} loading="lazy" decoding="async" />
                     </Link>
                     <div className="cart-drawer-item__info">
                       <Link
@@ -230,8 +230,7 @@ export default function StoreOverlays() {
                     quickViewProduct.images[0]
                   }
                   alt={quickViewProduct.title}
-                  style={{ width: '100%', aspectRatio: '4/5', objectFit: 'cover' }}
-                  loading="lazy"
+                  style={{ width: '100%', aspectRatio: '4/5', objectFit: 'cover' }} width={800} height={1000} loading="lazy"
                   decoding="async"
                 />
                 {quickViewProduct.images.length > 1 && (
@@ -243,7 +242,7 @@ export default function StoreOverlays() {
                         className={idx === qvImgIdx ? 'active' : ''}
                         onClick={() => setQvImgIdx(idx)}
                       >
-                        <img src={img} alt="" loading="lazy" decoding="async" />
+                        <img src={img} alt="" width={800} height={1000} loading="lazy" decoding="async" />
                       </button>
                     ))}
                   </div>
@@ -382,8 +381,7 @@ export default function StoreOverlays() {
                         <td key={p.handle}>
                           <img
                             src={p.images[0]}
-                            alt={p.title}
-                            style={{ width: 110, height: 135, objectFit: 'cover' }}
+                            alt={p.title} width={800} height={1000} style={{ width: 110, height: 135, objectFit: 'cover' }}
                           />
                         </td>
                       ))}
@@ -448,8 +446,7 @@ export default function StoreOverlays() {
               <div>
                 <img
                   src={activeInstagram.image}
-                  alt={activeInstagram.alt}
-                  style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover' }}
+                  alt={activeInstagram.alt} width={500} height={500} style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover' }}
                 />
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -505,7 +502,7 @@ export default function StoreOverlays() {
             </button>
             <div className="newsletter-popup__inner">
               <div className="image">
-                <img src={SITE_CONFIG.newsletterImage} alt="Join our family" loading="lazy" decoding="async" />
+                <img src={SITE_CONFIG.newsletterImage} alt="Join our family" width={360} height={460} loading="lazy" decoding="async" />
               </div>
               <div className="newsletter-popup__content">
                 <div className="title-newsletter">Join the our family</div>

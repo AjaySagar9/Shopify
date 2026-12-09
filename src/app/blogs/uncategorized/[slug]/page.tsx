@@ -28,8 +28,7 @@ export default async function BlogPostPage({
       <article className="editorial-container">
         <img
           src={article.image}
-          alt={article.alt}
-          loading="eager"
+          alt={article.alt} width={1440} height={800} loading="eager"
           fetchPriority="high"
           decoding="async"
           style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', marginBottom: 35 }}

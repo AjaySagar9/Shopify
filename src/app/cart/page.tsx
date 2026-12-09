@@ -65,8 +65,7 @@ export default function CartPage() {
                         <div style={{ display: 'flex', alignItems: 'center', gap: 15 }}>
                           <img
                             src={item.image}
-                            alt={item.title}
-                            style={{ width: 70, height: 88, objectFit: 'cover' }}
+                            alt={item.title} width={800} height={1000} style={{ width: 70, height: 88, objectFit: 'cover' }}
                           />
                           <div>
                             <Link

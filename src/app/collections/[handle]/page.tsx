@@ -97,7 +97,7 @@ export default function CollectionPage() {
       <section className="collection-category-strip" aria-label="Shop by category">
         {COLLECTIONS.map((item) => (
           <Link href={`/collections/${item.handle}`} key={item.handle} className="collection-category-tile">
-            <img src={item.image} alt="" loading="lazy" decoding="async" />
+            <img src={item.image} alt="" width={300} height={300} loading="lazy" decoding="async" />
             <span>{item.title}</span>
           </Link>
         ))}
@@ -105,11 +105,11 @@ export default function CollectionPage() {
 
       <div className="collection-promo-strip">
         <Link href="/collections/all" className="collection-promo-card">
-          <img src="/media/banner-29.jpg" alt="" loading="lazy" />
+          <img src="/media/banner-29.jpg" alt="" width={420} height={520} loading="lazy" />
           <span><strong>Style For Every Occasion</strong><small>From Casual to Formal, We’ve Got You Covered</small></span>
         </Link>
         <Link href="/collections/all" className="collection-promo-card">
-          <img src="/media/banner-30.jpg" alt="" loading="lazy" />
+          <img src="/media/banner-30.jpg" alt="" width={420} height={520} loading="lazy" />
           <span><strong>Get The Look You Want</strong><small>Shop Our Collection for Your Dream Wardrobe</small></span>
         </Link>
       </div>
@@ -146,7 +146,7 @@ export default function CollectionPage() {
             <h2>Feature Product</h2>
             {['vermeil-entwined-with-you', 'vermeil-endless-devotion', 'vermeil-depth-of-you'].map((handle) => {
               const product = PRODUCTS.find((item) => item.handle === handle);
-              return product ? <Link href={`/products/${product.handle}`} key={product.handle}><img src={product.images[0]} alt="" loading="lazy" /><span>{product.title}<small>${product.price.toFixed(2)}</small></span></Link> : null;
+              return product ? <Link href={`/products/${product.handle}`} key={product.handle}><img src={product.images[0]} alt="" width={800} height={1000} loading="lazy" /><span>{product.title}<small>${product.price.toFixed(2)}</small></span></Link> : null;
             })}
           </section>
         </aside>

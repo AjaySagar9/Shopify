@@ -47,8 +47,7 @@ export default function HappyCustomers() {
                         <img
                           className="testimonial-card__avatar-img"
                           src={item.avatar}
-                          alt={item.name}
-                          loading="lazy"
+                          alt={item.name} width={200} height={250} loading="lazy"
                         />
                       </div>
                     </div>

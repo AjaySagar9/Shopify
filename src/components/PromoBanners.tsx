@@ -16,8 +16,7 @@ export default function PromoBanners() {
                       <img
                         className="featured-banner__img"
                         src={banner.image}
-                        alt={banner.alt}
-                        loading="lazy"
+                        alt={banner.alt} width={420} height={520} loading="lazy"
                         decoding="async"
                       />
                     </Link>

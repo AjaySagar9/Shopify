@@ -21,8 +21,7 @@ export default function FromTheJournal() {
                         <img
                           className="article__featured-image"
                           src={article.image}
-                          alt={article.alt}
-                          loading="lazy"
+                          alt={article.alt} width={1440} height={800} loading="lazy"
                           decoding="async"
                         />
                       </div>

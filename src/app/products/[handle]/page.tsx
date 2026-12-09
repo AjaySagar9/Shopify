@@ -81,12 +81,12 @@ export default function ProductDetailPage() {
       <div className="pdp-enhanced-grid">
         <aside className="pdp-top-rated">
           <h2>Top Rate Products</h2>
-          {topRatedProducts.map((item) => item && <Link className="pdp-top-rated-item" href={`/products/${item.handle}`} key={item.handle}><img src={item.images[0]} alt="" loading="lazy" /><span>{item.title}<small>${item.price.toFixed(2)}</small></span></Link>)}
+          {topRatedProducts.map((item) => item && <Link className="pdp-top-rated-item" href={`/products/${item.handle}`} key={item.handle}><img src={item.images[0]} alt="" width={800} height={1000} loading="lazy" /><span>{item.title}<small>${item.price.toFixed(2)}</small></span></Link>)}
         </aside>
 
         <div className="pdp-gallery">
-          <div className="pdp-thumbs">{product.images.map((image, index) => <button key={image} type="button" className={index === activeImgIdx ? 'active' : ''} aria-label={`Show product image ${index + 1}`} onClick={() => setActiveImgIdx(index)}><img src={image} alt={`${product.title} view ${index + 1}`} loading="lazy" decoding="async" /></button>)}</div>
-          <div className="pdp-main-image"><img src={product.images[activeImgIdx] || activeVariant?.image || product.images[0]} alt={product.title} loading="eager" fetchPriority="high" decoding="async" /></div>
+          <div className="pdp-thumbs">{product.images.map((image, index) => <button key={image} type="button" className={index === activeImgIdx ? 'active' : ''} aria-label={`Show product image ${index + 1}`} onClick={() => setActiveImgIdx(index)}><img src={image} alt={`${product.title} view ${index + 1}`} width={800} height={1000} loading="lazy" decoding="async" /></button>)}</div>
+          <div className="pdp-main-image"><img src={product.images[activeImgIdx] || activeVariant?.image || product.images[0]} alt={product.title} width={800} height={1000} loading="eager" fetchPriority="high" decoding="async" /></div>
         </div>
 
         <section className="pdp-info">

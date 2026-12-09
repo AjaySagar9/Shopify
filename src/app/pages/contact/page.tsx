@@ -57,7 +57,7 @@ export default function ContactPage() {
         </section>
         <aside className="contact-reference-details">
           <h2>Need more information?</h2>
-          <div className="contact-address-card"><img src="/media/Rectangle_755.jpg" alt="Lamora store" loading="lazy" /><div><strong>49 Boughtman Street</strong><span>Huntidale, Victoria (VIC), 3166</span><a href="tel:+61392388831">(03) 9238 8831</a></div></div>
+          <div className="contact-address-card"><img src="/media/Rectangle_755.jpg" alt="Lamora store" width={360} height={460} loading="lazy" /><div><strong>49 Boughtman Street</strong><span>Huntidale, Victoria (VIC), 3166</span><a href="tel:+61392388831">(03) 9238 8831</a></div></div>
           <p>For all customer enquiries please contact us at: <a href="mailto:hello@lamorademo.com">hello@lamorademo.com</a>. Please allow 24 to 48 hours for our team to respond to you.</p>
           <h3>Open hours</h3><p>Monday to Friday 8am to 5pm,<br />Australian Eastern Standard Time.</p>
         </aside>

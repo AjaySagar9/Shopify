@@ -26,8 +26,7 @@ export default function LookbookSimple() {
                 <img
                   className="featured-lookbook__img"
                   src={LOOKBOOK_DATA.image}
-                  alt={LOOKBOOK_DATA.alt}
-                  loading="lazy"
+                  alt={LOOKBOOK_DATA.alt} width={1920} height={860} loading="lazy"
                   decoding="async"
                 />
 

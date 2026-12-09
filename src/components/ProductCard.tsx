@@ -84,16 +84,14 @@ export default function ProductCard({ product }: ProductCardProps) {
                 !secondaryImage ? 'no-secondary' : ''
               }`}
               src={primaryImage}
-              alt={product.title}
-              loading="lazy"
+              alt={product.title} width={800} height={1000} loading="lazy"
               decoding="async"
             />
             {secondaryImage && (
               <img
                 className="product-card__img-hidden"
                 src={secondaryImage}
-                alt={`${product.title} alternate`}
-                loading="lazy"
+                alt={`${product.title} alternate`} width={800} height={1000} loading="lazy"
                 decoding="async"
               />
             )}

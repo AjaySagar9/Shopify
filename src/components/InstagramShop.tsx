@@ -43,8 +43,7 @@ export default function InstagramShop() {
                         <img
                           className="featured-lookbook__img"
                           src={item.image}
-                          alt={item.alt}
-                          loading="lazy"
+                          alt={item.alt} width={500} height={500} loading="lazy"
                           decoding="async"
                         />
                       </button>

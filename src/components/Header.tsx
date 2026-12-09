@@ -188,7 +188,7 @@ export default function Header() {
                               >
                                 <div className="megamenu-banner">
                                   <Link href={banner.href}>
-                                    <img src={banner.image} alt={banner.title} loading="lazy" decoding="async" />
+                                    <img src={banner.image} alt={banner.title} width={360} height={390} loading="lazy" decoding="async" />
                                   </Link>
                                   <div className="content">
                                     <Link className="button" href={banner.href}>
@@ -490,8 +490,7 @@ export default function Header() {
                     >
                       <img
                         src={p.images[0]}
-                        alt={p.title}
-                        loading="lazy"
+                        alt={p.title} width={800} height={1000} loading="lazy"
                         decoding="async"
                         style={{ aspectRatio: '4/5', objectFit: 'cover', marginBottom: 8 }}
                       />
