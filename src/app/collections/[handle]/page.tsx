@@ -55,10 +55,11 @@ export default function CollectionPage() {
   const sortedProducts = useMemo(() => {
     let products = [...filteredProducts];
     if (sortBy === 'best') {
-      const bestSellerHandles = PRODUCT_TABS.find((tab) => tab.id === 'best-sellers')?.handles ?? [];
+      const bestSellerHandles: readonly string[] = PRODUCT_TABS.find((tab) => tab.id === 'best-sellers')?.handles ?? [];
+      const bestSellerRank = new Map(bestSellerHandles.map((productHandle, index) => [productHandle, index]));
       products = products
-        .filter((product) => bestSellerHandles.includes(product.handle as (typeof bestSellerHandles)[number]))
-        .sort((a, b) => bestSellerHandles.indexOf(a.handle as (typeof bestSellerHandles)[number]) - bestSellerHandles.indexOf(b.handle as (typeof bestSellerHandles)[number]));
+        .filter((product) => bestSellerRank.has(product.handle))
+        .sort((a, b) => (bestSellerRank.get(a.handle) ?? Infinity) - (bestSellerRank.get(b.handle) ?? Infinity));
     }
     else if (sortBy === 'title-asc') products.sort((a, b) => a.title.localeCompare(b.title));
     else if (sortBy === 'title-desc') products.sort((a, b) => b.title.localeCompare(a.title));
