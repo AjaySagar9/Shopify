@@ -13,21 +13,27 @@
 
 .bwp-header .header-desktop {
   padding: 30px 0;
-  transition: padding 0.25s ease, background-color 0.3s ease;
+  transition: min-height 0.25s ease, padding 0.25s ease, background-color 0.3s ease;
 }
 
 .bwp-header .header-desktop .container {
-  max-width: 1790px;
+  width: 94vw;
+  max-width: 94vw;
+  margin-inline: auto;
 }
 
 @media (min-width: 1199px) {
   .bwp-header .header-desktop {
-    padding: 20px 0;
+    min-height: 10vh;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
   }
 
   .bwp-header .header-desktop .container {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding-left: 1.7vw;
+    padding-right: 1.7vw;
   }
 }
 
@@ -61,7 +67,7 @@
 }
 
 .header-logo img {
-  max-width: 145px;
+  max-width: 10vw;
   height: auto;
 }
 
@@ -115,7 +121,9 @@
   width: 100%;
   z-index: 999;
   background-color: #ffffff;
-  padding: 14px 0;
+  min-height: 8vh;
+  padding: 0;
+  box-sizing: border-box;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
   animation: fadeInDownHeader 0.3s ease;
 }
@@ -140,7 +148,7 @@
 }
 
 .main-menu__nav > li {
-  padding: 0 20px;
+  padding: 0 1.4vw;
   position: static;
 }
 
