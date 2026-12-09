@@ -17,14 +17,14 @@
 }
 
 .bwp-header .header-desktop .container {
-  width: 94vw;
-  max-width: 94vw;
+  width: min(94vw, 112rem);
+  max-width: 112rem;
   margin-inline: auto;
 }
 
 @media (min-width: 1199px) {
   .bwp-header .header-desktop {
-    min-height: 10vh;
+    min-height: clamp(4rem, 10vh, 6rem);
     padding: 0;
     display: flex;
     align-items: center;
@@ -67,7 +67,8 @@
 }
 
 .header-logo img {
-  max-width: 10vw;
+  width: clamp(7.5rem, 10vw, 9.1rem);
+  max-width: 100%;
   height: auto;
 }
 
@@ -121,7 +122,7 @@
   width: 100%;
   z-index: 999;
   background-color: #ffffff;
-  min-height: 8vh;
+  min-height: clamp(3.5rem, 8vh, 5rem);
   padding: 0;
   box-sizing: border-box;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
@@ -148,7 +149,7 @@
 }
 
 .main-menu__nav > li {
-  padding: 0 1.4vw;
+  padding: 0 clamp(0.5rem, 1.4vw, 1.25rem);
   position: static;
 }
 
@@ -592,19 +593,21 @@
   }
 
   .header-top-mobile {
-    padding: 15px 0;
+    padding: clamp(0.625rem, 2vh, 0.9375rem) 0;
   }
 
   .header-mobile .header-center__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: clamp(0.5rem, 3vw, 1rem);
   }
 
-  .header-mobile .button-menu {
+  .bwp-header.header_2 .header-mobile .button-menu {
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: clamp(0.5rem, 2.5vw, 0.875rem);
   }
 
   .menu-mobile__btn {
@@ -617,14 +620,22 @@
     align-items: center;
   }
 
-  .header-logo img {
-    max-width: 120px;
+  .bwp-header.header_2 .header-mobile .header-logo {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
   }
 
-  .header-mobile .header-right {
+  .header-mobile .header-logo img {
+    width: clamp(6.25rem, 28vw, 7.5rem);
+    max-width: 100%;
+  }
+
+  .bwp-header.header_2 .header-mobile .header-right {
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: clamp(0.625rem, 3vw, 0.875rem);
   }
 
   .header-bottom-fixed {
@@ -633,7 +644,7 @@
     bottom: 0;
     left: 0;
     right: 0;
-    height: 55px;
+    height: clamp(3.25rem, 7vh, 3.75rem);
     background: #ffffff;
     border-top: 1px solid var(--border-color);
     z-index: 998;
