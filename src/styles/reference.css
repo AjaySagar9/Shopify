@@ -42,10 +42,10 @@
 @media (max-width: 700px) { .about-story, .about-design, .contact-reference-grid { grid-template-columns: 1fr; gap: 28px; } .about-promises, .about-quotes-grid { grid-template-columns: 1fr; } .about-philosophy h1 { font-size: 34px; } .about-brands { flex-wrap: wrap; } .contact-promise h2 { font-size: 28px; } }
 
 .blog-category-banner { min-height: 250px; margin-bottom: 80px; padding: 65px 18px; display: grid; align-content: center; justify-items: center; gap: 22px; background: #f4f0e9 url('/media/Rectangle_755.jpg') center 48% / cover no-repeat; }
-.blog-category-banner h1 { margin: 0; font: 400 34px var(--font-family-second); }
+.blog-category-banner h1 { margin: 0; color: #fff; font: 400 34px var(--font-family-second); text-shadow: 0 1px 8px rgba(0, 0, 0, .28); }
 .blog-category-banner nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
-.blog-category-banner nav a { padding: 8px 0; border-bottom: 1px solid transparent; font-size: 14px; }
-.blog-category-banner nav a.active, .blog-category-banner nav a:hover { border-color: #111; }
+.blog-category-banner nav a { padding: 8px 0; border-bottom: 1px solid transparent; color: #fff; font-size: 14px; text-shadow: 0 1px 6px rgba(0, 0, 0, .4); }
+.blog-category-banner nav a.active, .blog-category-banner nav a:hover { border-color: #fff; }
 .blog-reference-layout { max-width: 1390px; margin: 0 auto 90px; padding: 0 15px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; }
 .blog-reference-sidebar { order: 2; }
 .blog-reference-sidebar section { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--border-color); }

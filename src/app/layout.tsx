@@ -4,6 +4,7 @@ import { StoreProvider } from '@/context/StoreContext';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import StoreOverlays from '@/components/StoreOverlays';
+import SmoothScroll from '@/components/SmoothScroll';
 import { SITE_CONFIG } from '@/data/site';
 
 export const metadata: Metadata = {
@@ -21,10 +22,12 @@ export default function RootLayout({
       <body>
         <StoreProvider>
           <Header />
-          <main className="main-content" role="main">
-            {children}
-          </main>
-          <Footer />
+          <SmoothScroll>
+            <main className="main-content" role="main">
+              {children}
+            </main>
+            <Footer />
+          </SmoothScroll>
           <StoreOverlays />
         </StoreProvider>
       </body>
