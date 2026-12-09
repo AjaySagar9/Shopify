@@ -20,6 +20,17 @@
   max-width: 1790px;
 }
 
+@media (min-width: 1199px) {
+  .bwp-header .header-desktop {
+    padding: 20px 0;
+  }
+
+  .bwp-header .header-desktop .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
 .header-center__inner {
   display: flex;
   align-items: center;
@@ -104,7 +115,7 @@
   width: 100%;
   z-index: 999;
   background-color: #ffffff;
-  padding: 20px 0;
+  padding: 14px 0;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
   animation: fadeInDownHeader 0.3s ease;
 }
