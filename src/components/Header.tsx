@@ -5,12 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   SITE_CONFIG,
-  HOME_DROPDOWN_LINKS,
   SHOP_MEGA_BANNERS,
-  SHOP_MEGA_COLUMNS,
-  PRODUCT_MEGA_COLUMNS,
-  BLOG_MEGA_COLUMNS,
-  FEATURED_MEGA_COLUMNS,
+  SHOP_CATEGORY_COLUMNS,
 } from '@/data/site';
 import { PRODUCTS } from '@/data/products';
 import { JOURNAL_SECTION } from '@/data/sections';
@@ -26,7 +22,7 @@ export default function Header() {
     : configuredShopDomain;
   const accountHref = shopDomain ? 'https://' + shopDomain + '/account' : '/pages/account';
   const isHome = pathname === '/';
-  const { cartCount, wishlist, openCart, openNewsletter, openCompare } = useStore();
+  const { cartCount, wishlist, openCart } = useStore();
 
   const headerRef = useRef<HTMLElement>(null);
   const [isSticky, setIsSticky] = useState(false);
@@ -89,7 +85,9 @@ export default function Header() {
       setIsDesktopMenuPinned(false);
     },
     onMouseLeave: () => {
-      if (!isDesktopMenuPinned) setActiveDesktopMenu(null);
+      setIsDesktopMenuPinned(false);
+      setActiveDesktopMenu(null);
+      setIsDesktopMenuDismissed(true);
     },
     onClickCapture: (event: React.MouseEvent<HTMLDivElement>) => {
       const target = event.target;
@@ -122,16 +120,6 @@ export default function Header() {
       a.title.toLowerCase().includes(q)
     );
   }, [searchQuery]);
-
-  const handleSpecialNav = (e: React.MouseEvent, href: string) => {
-    if (href === '#newsletter') {
-      e.preventDefault();
-      openNewsletter();
-    } else if (href === '#compare') {
-      e.preventDefault();
-      openCompare();
-    }
-  };
 
   return (
     <header
@@ -170,25 +158,10 @@ export default function Header() {
                   <ul className="main-menu__nav">
                     {/* Home */}
                     <li>
-                      <div
-                        {...desktopMenuProps('home')}
-                        className={`main-menu__nav-item menu-dropdown menu-dropdown--basic ${
-                          isHome ? 'active' : ''
-                        } ${activeDesktopMenu === 'home' && isDesktopMenuPinned ? 'is-open' : ''} ${isDesktopMenuDismissed ? 'is-dismissed' : ''}`}
-                      >
+                      <div className={`main-menu__nav-item ${isHome ? 'active' : ''}`}>
                         <Link href="/">
                           <span className="menu-item-text">Home</span>
-                          <span className="menu-dropdown-chevron">
-                            <i className="feather-chevron-down" />
-                          </span>
                         </Link>
-                        <ul className="menu-dropdown__content">
-                          {HOME_DROPDOWN_LINKS.map((item) => (
-                            <li key={item.label}>
-                              <Link href={item.href}>{item.label}</Link>
-                            </li>
-                          ))}
-                        </ul>
                       </div>
                     </li>
 
@@ -197,22 +170,21 @@ export default function Header() {
                       <div
                         {...desktopMenuProps('shop')}
                         className={`main-menu__nav-item menu-dropdown menu-dropdown--mega ${
-                          pathname.startsWith('/collections') ? 'active' : ''
+                          (pathname === '/collections' || (pathname.startsWith('/collections/') && pathname !== '/collections/all')) ? 'active' : ''
                         } ${activeDesktopMenu === 'shop' && isDesktopMenuPinned ? 'is-open' : ''} ${isDesktopMenuDismissed ? 'is-dismissed' : ''}`}
                       >
-                        <Link href="/collections/all">
+                        <Link href="/collections">
                           <span className="menu-item-text">Shop</span>
                           <span className="menu-dropdown-chevron">
                             <i className="feather-chevron-down" />
                           </span>
                         </Link>
-                        <div className="menu-dropdown__content menu-dropdown__content--megamenu">
-                          <div className="menu-row">
+                        <div className="menu-dropdown__content menu-dropdown__content--megamenu shop-megamenu">
+                          <div className="menu-row shop-megamenu__row">
                             {SHOP_MEGA_BANNERS.map((banner) => (
                               <div
                                 key={banner.title}
-                                className="menu-row__col"
-                                style={{ width: '22%', flex: '0 0 22%' }}
+                                className="menu-row__col shop-megamenu__banner-column"
                               >
                                 <div className="megamenu-banner">
                                   <Link href={banner.href}>
@@ -226,20 +198,16 @@ export default function Header() {
                                 </div>
                               </div>
                             ))}
-                            {SHOP_MEGA_COLUMNS.map((col, idx) => (
+                            {SHOP_CATEGORY_COLUMNS.map((col) => (
                               <div
                                 key={col.heading}
-                                className="menu-row__col"
-                                style={{
-                                  width: idx === 2 ? '17%' : idx === 1 ? '20%' : '19%',
-                                  flex: `0 0 ${idx === 2 ? '17%' : idx === 1 ? '20%' : '19%'}`,
-                                }}
+                                className="menu-row__col shop-megamenu__categories-column"
                               >
                                 <div className="megamenu-products">
                                   <div className="megamenu-heading">
                                     <span>{col.heading}</span>
                                   </div>
-                                  <ul className="menu-list">
+                                  <ul className="menu-list shop-megamenu__categories-list">
                                     {col.items.map((item) => (
                                       <li key={item.label} className="menu__item">
                                         <Link className="menu__link" href={item.href}>
@@ -263,162 +231,28 @@ export default function Header() {
 
                     {/* Product */}
                     <li>
-                      <div
-                        {...desktopMenuProps('product')}
-                        className={`main-menu__nav-item menu-dropdown menu-dropdown--mega ${
-                          pathname.startsWith('/products') ? 'active' : ''
-                        } ${activeDesktopMenu === 'product' && isDesktopMenuPinned ? 'is-open' : ''} ${isDesktopMenuDismissed ? 'is-dismissed' : ''}`}
-                      >
-                        <Link href="/products/18k-gold-vermeil-lotus-birthstone">
+                      <div className={`main-menu__nav-item ${pathname === '/collections/all' ? 'active' : ''}`}>
+                        <Link href="/collections/all">
                           <span className="menu-item-text">Product</span>
-                          <span className="menu-dropdown-chevron">
-                            <i className="feather-chevron-down" />
-                          </span>
                         </Link>
-                        <div className="menu-dropdown__content menu-dropdown__content--megamenu">
-                          <div className="menu-row">
-                            {PRODUCT_MEGA_COLUMNS.map((col, idx) => (
-                              <div
-                                key={`${col.heading}-${idx}`}
-                                className="menu-row__col"
-                                style={{ width: '25%', flex: '0 0 25%' }}
-                              >
-                                <div className="megamenu-products">
-                                  <div className="megamenu-heading">
-                                    <span>{col.heading}</span>
-                                  </div>
-                                  <ul className="menu-list">
-                                    {col.items.map((item) => (
-                                      <li key={item.label} className="menu__item">
-                                        <Link className="menu__link" href={item.href}>
-                                          {item.label}
-                                          {item.badge && (
-                                            <span className={item.badge.toLowerCase()}>
-                                              {item.badge}
-                                            </span>
-                                          )}
-                                        </Link>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
                       </div>
                     </li>
 
                     {/* Blog */}
                     <li>
-                      <div
-                        {...desktopMenuProps('blog')}
-                        className={`main-menu__nav-item menu-dropdown menu-dropdown--mega ${
-                          pathname.startsWith('/blogs') ? 'active' : ''
-                        } ${activeDesktopMenu === 'blog' && isDesktopMenuPinned ? 'is-open' : ''} ${isDesktopMenuDismissed ? 'is-dismissed' : ''}`}
-                      >
+                      <div className={`main-menu__nav-item ${pathname.startsWith('/blogs') ? 'active' : ''}`}>
                         <Link href="/blogs/uncategorized">
                           <span className="menu-item-text">Blog</span>
-                          <span className="menu-dropdown-chevron">
-                            <i className="feather-chevron-down" />
-                          </span>
                         </Link>
-                        <div className="menu-dropdown__content menu-dropdown__content--megamenu width_custom_pos">
-                          <div className="menu-row">
-                            <div className="menu-row__col" style={{ width: '35%', flex: '0 0 35%' }}>
-                              <div className="megamenu-products">
-                                <div className="megamenu-heading">
-                                  <span>{BLOG_MEGA_COLUMNS[0].heading}</span>
-                                </div>
-                                <ul className="menu-list">
-                                  {BLOG_MEGA_COLUMNS[0].items.map((item) => (
-                                    <li key={item.label} className="menu__item">
-                                      <Link className="menu__link" href={item.href}>
-                                        {item.label}
-                                      </Link>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            </div>
-                            <div className="menu-row__col" style={{ width: '65%', flex: '0 0 65%' }}>
-                              <div className="megamenu-blog">
-                                {JOURNAL_SECTION.articles.slice(0, 2).map((article) => (
-                                  <div key={article.slug} className="featured-blog__post">
-                                    <div className="article__image">
-                                      <Link
-                                        className="article__featured-image-link"
-                                        href={`/blogs/uncategorized/${article.slug}`}
-                                      >
-                                        <img src={article.image} alt={article.alt} loading="lazy" decoding="async" />
-                                      </Link>
-                                    </div>
-                                    <div className="article__content">
-                                      <div className="blog-category">
-                                        <Link href="/blogs/uncategorized">{article.category}</Link>
-                                      </div>
-                                      <h2 className="article__heading">
-                                        <Link href={`/blogs/uncategorized/${article.slug}`}>
-                                          {article.title}
-                                        </Link>
-                                      </h2>
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
                       </div>
                     </li>
 
                     {/* Featured */}
                     <li>
-                      <div
-                        {...desktopMenuProps('featured')}
-                        className={`main-menu__nav-item menu-dropdown menu-dropdown--mega ${activeDesktopMenu === 'featured' && isDesktopMenuPinned ? 'is-open' : ''} ${isDesktopMenuDismissed ? 'is-dismissed' : ''}`}
-                      >
+                      <div className="main-menu__nav-item">
                         <Link href="/pages/about-us">
                           <span className="menu-item-text">Featured</span>
-                          <span className="menu-dropdown-chevron">
-                            <i className="feather-chevron-down" />
-                          </span>
                         </Link>
-                        <div className="menu-dropdown__content menu-dropdown__content--megamenu">
-                          <div className="menu-row">
-                            {FEATURED_MEGA_COLUMNS.map((col) => (
-                              <div
-                                key={col.heading}
-                                className="menu-row__col"
-                                style={{ width: '20%', flex: '0 0 20%' }}
-                              >
-                                <div className="megamenu-products">
-                                  <div className="megamenu-heading">
-                                    <span>{col.heading}</span>
-                                  </div>
-                                  <ul className="menu-list">
-                                    {col.items.map((item) => (
-                                      <li key={item.label} className="menu__item">
-                                        <Link
-                                          className="menu__link"
-                                          href={item.href}
-                                          onClick={(e) => handleSpecialNav(e, item.href)}
-                                        >
-                                          {item.label}
-                                          {item.badge && (
-                                            <span className={item.badge.toLowerCase()}>
-                                              {item.badge}
-                                            </span>
-                                          )}
-                                        </Link>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
                       </div>
                     </li>
                   </ul>
@@ -523,7 +357,7 @@ export default function Header() {
             </Link>
           </div>
           <div className="shop-mobile">
-            <Link href="/collections/all" title="Shop">
+            <Link href="/collections" title="Shop">
               <i className="feather-grid" />
               <span>Shop</span>
             </Link>
@@ -562,29 +396,26 @@ export default function Header() {
           </div>
           <div className="menu-mobile__nav">
             {[
-              { label: 'Home', href: '/', sub: HOME_DROPDOWN_LINKS },
+              { label: 'Home', href: '/', sub: [] },
               {
                 label: 'Shop',
-                href: '/collections/all',
-                sub: SHOP_MEGA_COLUMNS.flatMap((c) => c.items.slice(0, 4)),
+                href: '/collections',
+                sub: SHOP_CATEGORY_COLUMNS.flatMap((column) => column.items),
               },
               {
                 label: 'Product',
-                href: '/products/18k-gold-vermeil-lotus-birthstone',
-                sub: PRODUCT_MEGA_COLUMNS[0].items.slice(0, 6),
+                href: '/collections/all',
+                sub: [],
               },
               {
                 label: 'Blog',
                 href: '/blogs/uncategorized',
-                sub: JOURNAL_SECTION.articles.map((a) => ({
-                  label: a.title,
-                  href: `/blogs/uncategorized/${a.slug}`,
-                })),
+                sub: [],
               },
               {
                 label: 'Featured',
                 href: '/pages/about-us',
-                sub: FEATURED_MEGA_COLUMNS[0].items,
+                sub: [],
               },
             ].map((item) => {
               const isExpanded = expandedMobileMenu === item.label;
@@ -592,18 +423,20 @@ export default function Header() {
                 <div key={item.label} className="menu-mobile__nav-item">
                   <div className="mm-nav__wrapper">
                     <Link href={item.href}>{item.label}</Link>
-                    <button
-                      type="button"
-                      className="mm-nav__btn"
-                      aria-label={`Toggle ${item.label}`}
-                      onClick={() =>
-                        setExpandedMobileMenu(isExpanded ? null : item.label)
-                      }
-                    >
-                      <i className={isExpanded ? 'feather-chevron-down' : 'feather-chevron-right'} />
-                    </button>
+                    {item.sub.length > 0 && (
+                      <button
+                        type="button"
+                        className="mm-nav__btn"
+                        aria-label={`Toggle ${item.label}`}
+                        onClick={() =>
+                          setExpandedMobileMenu(isExpanded ? null : item.label)
+                        }
+                      >
+                        <i className={isExpanded ? 'feather-chevron-down' : 'feather-chevron-right'} />
+                      </button>
+                    )}
                   </div>
-                  {isExpanded && (
+                  {isExpanded && item.sub.length > 0 && (
                     <div className="mm-nav__sublist">
                       {item.sub.map((s) => (
                         <Link key={s.label} href={s.href}>

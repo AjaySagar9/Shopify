@@ -324,6 +324,35 @@
   transition: transform 0.6s ease;
 }
 
+.shop-megamenu .shop-megamenu__banner-column {
+  width: 34%;
+  flex: 0 0 34%;
+}
+
+.shop-megamenu .shop-megamenu__categories-column {
+  width: 32%;
+  flex: 0 0 32%;
+}
+
+.shop-megamenu .megamenu-banner {
+  height: 300px;
+}
+
+.shop-megamenu .megamenu-banner > a,
+.shop-megamenu .megamenu-banner img {
+  height: 100%;
+}
+
+.shop-megamenu .megamenu-banner img {
+  object-fit: cover;
+}
+
+.shop-megamenu .shop-megamenu__categories-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 14px;
+}
+
 .megamenu-banner:hover img {
   transform: scale(1.06);
 }

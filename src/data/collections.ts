@@ -52,7 +52,7 @@ export const COLLECTIONS: Collection[] = [
   {
     "id": 346801406122,
     "handle": "earings",
-    "title": "Earings",
+    "title": "Earrings",
     "image": "/media/ctg-5.jpg",
     "productsCount": 10,
     "productHandles": [

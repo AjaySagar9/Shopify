@@ -37,17 +37,6 @@ export const SITE_CONFIG = {
   },
 };
 
-export const HOME_DROPDOWN_LINKS: NavLink[] = [
-  { label: 'Home 1', href: '/?home=1' },
-  { label: 'Home 2', href: '/?home=2' },
-  { label: 'Home 3', href: '/?home=3' },
-  { label: 'Home 4', href: '/?home=4' },
-  { label: 'Home 5', href: '/?home=5' },
-  { label: 'Home 6', href: '/?home=6' },
-  { label: 'Home 7', href: '/?home=7' },
-  { label: 'Home 8', href: '/?home=8' },
-];
-
 export const SHOP_MEGA_BANNERS = [
   {
     title: 'New Arrivals',
@@ -61,47 +50,15 @@ export const SHOP_MEGA_BANNERS = [
   },
 ];
 
-export const SHOP_MEGA_COLUMNS: MegaMenuColumn[] = [
+export const SHOP_CATEGORY_COLUMNS: MegaMenuColumn[] = [
   {
-    heading: 'Layout',
+    heading: 'Categories',
     items: [
-      { label: 'Standard', href: '/collections/all' },
-      { label: 'Standard With Banner', href: '/collections/all' },
-      { label: 'Categories Image 1', href: '/collections/frontpage' },
-      { label: 'Categories Image 2', href: '/collections/earings' },
-      { label: 'Fullwidth', href: '/collections/rings' },
-      { label: 'List view', href: '/collections/necklaces' },
-      { label: 'Simple', href: '/collections/charms' },
-      { label: 'Mansonry', href: '/collections/all', badge: 'Hot' },
-      { label: 'Overlay Header', href: '/collections/all' },
-      { label: 'Collection List 1', href: '/collections/frontpage' },
-      { label: 'Collection List 2', href: '/collections/rings' },
-      { label: 'Collection Slider', href: '/collections/necklaces', badge: 'New' },
-    ],
-  },
-  {
-    heading: 'Filter',
-    items: [
-      { label: 'On top', href: '/collections/all' },
-      { label: 'Dropdown', href: '/collections/all' },
-      { label: 'Side out', href: '/collections/all' },
-      { label: 'Drawer', href: '/collections/all' },
-      { label: 'Sidebar Style 1', href: '/collections/all' },
-      { label: 'Sidebar Style 2', href: '/collections/all', badge: 'Hot' },
-      { label: 'Sidebar Style 3', href: '/collections/all' },
-      { label: 'Sidebar Style 4', href: '/collections/all', badge: 'Hot' },
-      { label: 'Filter Scroll', href: '/collections/all' },
-    ],
-  },
-  {
-    heading: 'Loader & Cart',
-    items: [
-      { label: 'Shop Paggination', href: '/collections/all' },
-      { label: 'Shop Load more button', href: '/collections/all' },
-      { label: 'Shop Infinite scrolling', href: '/collections/all' },
-      { label: 'Cart Dropdown', href: '/cart' },
-      { label: 'Cart Side out', href: '/cart' },
-      { label: 'Cart Page', href: '/cart' },
+      { label: 'Bracelets', href: '/collections/frontpage' },
+      { label: 'Charms', href: '/collections/charms' },
+      { label: 'Earrings', href: '/collections/earings' },
+      { label: 'Necklaces', href: '/collections/necklaces' },
+      { label: 'Rings', href: '/collections/rings' },
     ],
   },
 ];

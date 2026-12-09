@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
-import { PRODUCTS } from '@/data/products';
+import { useParams, useSearchParams } from 'next/navigation';
+import { PRODUCTS, PRODUCT_TABS } from '@/data/products';
 import { COLLECTIONS, getCollectionByHandle } from '@/data/collections';
 import ProductCard from '@/components/ProductCard';
 
@@ -13,10 +13,19 @@ const SIZES = ['S', 'M', 'L', '4', '6', '8'];
 
 export default function CollectionPage() {
   const params = useParams<{ handle: string }>();
+  const searchParams = useSearchParams();
   const handle = params?.handle || 'all';
   const collection = handle === 'all' ? null : getCollectionByHandle(handle);
-  const pageTitle = collection?.title || (handle === 'all' ? 'Products' : 'Collection not found');
-  const [sortBy, setSortBy] = useState('title-asc');
+  const sortFromQuery = searchParams.get('sort');
+  const querySort = sortFromQuery === 'newest' ? 'date-desc' : sortFromQuery === 'best-selling' ? 'best' : null;
+  const [sortBy, setSortBy] = useState(querySort || 'title-asc');
+  useEffect(() => {
+    if (querySort) {
+      setSortBy(querySort);
+      setPage(1);
+    }
+  }, [querySort]);
+  const pageTitle = collection?.title || (handle === 'all' ? (sortBy === 'date-desc' ? 'New Arrivals' : sortBy === 'best' ? 'Best Sellers' : 'Products') : 'Collection not found');
   const [page, setPage] = useState(1);
   const [availableOnly, setAvailableOnly] = useState(false);
   const [outOfStockOnly, setOutOfStockOnly] = useState(false);
@@ -44,12 +53,19 @@ export default function CollectionPage() {
   }), [baseProducts, availableOnly, outOfStockOnly, maxPrice, selectedColors, selectedSizes, selectedVendors]);
 
   const sortedProducts = useMemo(() => {
-    const products = [...filteredProducts];
-    if (sortBy === 'title-asc') products.sort((a, b) => a.title.localeCompare(b.title));
+    let products = [...filteredProducts];
+    if (sortBy === 'best') {
+      const bestSellerHandles = PRODUCT_TABS.find((tab) => tab.id === 'best-sellers')?.handles ?? [];
+      products = products
+        .filter((product) => bestSellerHandles.includes(product.handle as (typeof bestSellerHandles)[number]))
+        .sort((a, b) => bestSellerHandles.indexOf(a.handle as (typeof bestSellerHandles)[number]) - bestSellerHandles.indexOf(b.handle as (typeof bestSellerHandles)[number]));
+    }
+    else if (sortBy === 'title-asc') products.sort((a, b) => a.title.localeCompare(b.title));
     else if (sortBy === 'title-desc') products.sort((a, b) => b.title.localeCompare(a.title));
     else if (sortBy === 'price-asc') products.sort((a, b) => a.price - b.price);
     else if (sortBy === 'price-desc') products.sort((a, b) => b.price - a.price);
     else if (sortBy === 'date-asc') products.reverse();
+    // The local catalog is stored newest first, so date-desc preserves its source order.
     return products;
   }, [filteredProducts, sortBy]);
 
