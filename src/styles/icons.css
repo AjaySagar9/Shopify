@@ -1,0 +1,106 @@
+@font-face {
+  font-family: 'icomoon';
+  src: url('/fonts/icomoon.eot');
+  src: url('/fonts/icomoon.eot?#iefix') format('embedded-opentype'),
+       url('/fonts/icomoon.ttf') format('truetype'),
+       url('/fonts/icomoon.woff') format('woff'),
+       url('/fonts/icomoon.svg#icomoon') format('svg');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Feather';
+  src: url('/fonts/feather.ttf') format('truetype'),
+       url('/fonts/feather.woff') format('woff'),
+       url('/fonts/feather.svg#Feather') format('svg');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'wpbingofont';
+  src: url('/fonts/wpbingo.eot');
+  src: url('/fonts/wpbingo.eot?#iefix') format('embedded-opentype'),
+       url('/fonts/wpbingo.ttf') format('truetype'),
+       url('/fonts/wpbingo.woff') format('woff'),
+       url('/fonts/wpbingo.svg#wpbingo') format('svg');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+[class*=" icon-"],
+[class^="icon-"] {
+  font-family: 'icomoon' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-compare::before { content: "\e90b"; }
+.icon-flast::before { content: "\e907"; }
+.icon-play::before { content: "\e908"; }
+.icon-star::before { content: "\e909"; }
+.icon-top::before { content: "\e90a"; }
+.icon-account::before { content: "\e900"; }
+.icon-arrow-left::before { content: "\e901"; }
+.icon-arrow-right::before { content: "\e902"; }
+.icon-cart::before { content: "\e903"; }
+.icon-plus::before { content: "\e904"; }
+.icon-search::before { content: "\e905"; }
+.icon-wishlist::before { content: "\e906"; }
+
+[class*=" feather-"],
+[class^="feather-"] {
+  font-family: 'Feather' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.feather-menu::before { content: "\e98e"; }
+.feather-arrow-up::before { content: "\e912"; }
+.feather-heart::before { content: "\e976"; }
+.feather-home::before { content: "\e979"; }
+.feather-grid::before { content: "\e973"; }
+.feather-chevron-right::before { content: "\e930"; }
+.feather-chevron-left::before { content: "\e92f"; }
+.feather-chevron-down::before { content: "\e92e"; }
+.feather-minus::before { content: "\e992"; }
+.feather-plus::before { content: "\e9af"; }
+.feather-x::before { content: "\e9f6"; }
+.feather-instagram::before { content: "\e97d"; }
+.feather-eye::before { content: "\e95c"; }
+.feather-shopping-bag::before { content: "\e9cb"; }
+
+[class*=" wpb-icon-"],
+[class^="wpb-icon-"] {
+  font-family: 'wpbingofont' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: 400;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.wpb-icon-star::before { content: "\e907"; }
+.wpb-icon-left-arrow::before { content: "\e908"; }
+.wpb-icon-right-arrow::before { content: "\e909"; }
+.wpb-icon-eye::before { content: "\e906"; }
+.wpb-icon-delete::before { content: "\e903"; }

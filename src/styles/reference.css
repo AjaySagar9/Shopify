@@ -1,0 +1,70 @@
+.about-banner { height: 330px; position: relative; display: grid; place-items: center; overflow: hidden; }
+.about-banner::after { content: ''; position: absolute; inset: 0; background: #0002; }
+.about-banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.about-banner > div { position: relative; z-index: 1; color: #fff; font-size: 14px; }
+.about-banner a { color: inherit; }
+.about-philosophy { max-width: 900px; margin: 80px auto; text-align: center; }
+.about-philosophy > span, .about-newsletter > div > span, .contact-promise > span { font-size: 12px; letter-spacing: .16em; }
+.about-philosophy h1 { margin: 14px 0 20px; font: 400 44px/1.15 var(--font-family-second); }
+.about-philosophy p, .about-story p, .about-design p { color: #777; line-height: 1.8; }
+.about-story, .about-design { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin: 70px auto; }
+.about-story-image img, .about-design img { width: 100%; max-height: 470px; object-fit: cover; }
+.about-story h2, .about-design h2, .about-quotes > h2 { font: 400 32px/1.25 var(--font-family-second); }
+.about-story .btn-lamora-outline { display: inline-flex; margin-top: 18px; }
+.about-promises { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 42px 15px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); text-align: center; }
+.about-promises article > span { font-size: 28px; }
+.about-promises h2 { font: 400 22px var(--font-family-second); margin: 14px 0 8px; }
+.about-promises p { color: #777; font-size: 14px; }
+.about-quotes { padding-top: 70px; padding-bottom: 70px; text-align: center; }
+.about-quotes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.about-quotes blockquote { margin: 0; padding: 22px; background: #f8f6f3; }
+.about-quotes blockquote strong { font: 400 21px var(--font-family-second); }
+.about-quotes blockquote p { color: #777; line-height: 1.7; }
+.about-brands { display: flex; justify-content: center; gap: clamp(28px, 8vw, 110px); margin-top: 38px; font: 400 24px var(--font-family-second); color: #555; }
+.about-newsletter { padding: 70px 20px; background: #f5f1eb; text-align: center; }
+.about-newsletter > div { max-width: 610px; margin: auto; }
+.about-newsletter h2 { margin: 12px 0; font: 400 38px var(--font-family-second); }
+.contact-promise { max-width: 1100px; margin: -15px auto 65px; text-align: center; }
+.contact-promise h2 { max-width: 800px; margin: 14px auto 24px; font: 400 35px/1.2 var(--font-family-second); }
+.contact-promise-points { display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; margin: 26px 0; font-size: 14px; }
+.contact-reference-grid { max-width: 1200px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 70px; margin: 0 auto 90px; }
+.contact-reference-grid h2 { font: 400 28px var(--font-family-second); }
+.contact-form-card > p, .contact-reference-details > p { color: #777; line-height: 1.8; }
+.contact-address-card { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; margin: 22px 0; }
+.contact-address-card img { width: 120px; aspect-ratio: 1; object-fit: cover; }
+.contact-address-card div { display: grid; gap: 6px; font-size: 14px; }
+.contact-address-card a, .contact-reference-details > p a { text-decoration: underline; color: #111; }
+.contact-reference-details h3 { margin: 27px 0 8px; font: 400 22px var(--font-family-second); }
+.newsletter-form { display: flex; gap: 8px; margin-top: 20px; }
+.newsletter-form input { flex: 1; min-width: 0; min-height: 45px; border: 1px solid var(--border-color); background: #fff; padding: 0 14px; }
+.newsletter-form button { min-height: 45px; padding: 0 20px; border: 1px solid #111; background: #111; color: #fff; text-transform: uppercase; cursor: pointer; }
+.newsletter-form button:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 700px) { .about-story, .about-design, .contact-reference-grid { grid-template-columns: 1fr; gap: 28px; } .about-promises, .about-quotes-grid { grid-template-columns: 1fr; } .about-philosophy h1 { font-size: 34px; } .about-brands { flex-wrap: wrap; } .contact-promise h2 { font-size: 28px; } }
+
+.blog-category-banner { min-height: 250px; margin-bottom: 80px; padding: 65px 18px; display: grid; align-content: center; justify-items: center; gap: 22px; background: #f4f0e9 url('/media/Rectangle_755.jpg') center 48% / cover no-repeat; }
+.blog-category-banner h1 { margin: 0; font: 400 34px var(--font-family-second); }
+.blog-category-banner nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; }
+.blog-category-banner nav a { padding: 8px 0; border-bottom: 1px solid transparent; font-size: 14px; }
+.blog-category-banner nav a.active, .blog-category-banner nav a:hover { border-color: #111; }
+.blog-reference-layout { max-width: 1390px; margin: 0 auto 90px; padding: 0 15px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; }
+.blog-reference-sidebar { order: 2; }
+.blog-reference-sidebar section { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--border-color); }
+.blog-reference-sidebar h2 { margin: 0 0 18px; font: 400 23px var(--font-family-second); }
+.blog-reference-sidebar ul { list-style: none; margin: 0; padding: 0; }
+.blog-reference-sidebar li { margin-bottom: 12px; font-size: 14px; }
+.blog-reference-sidebar li small { display: block; margin-top: 5px; color: #999; }
+.blog-search { display: flex; border: 1px solid var(--border-color); }
+.blog-search input { min-width: 0; flex: 1; height: 46px; padding: 0 14px; border: 0; outline: 0; }
+.blog-search button { width: 46px; border: 0; background: #fff; cursor: pointer; font-size: 25px; }
+.blog-tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.blog-reference-sidebar .blog-tag-list li { margin: 0; }
+.blog-tag-list button { padding: 7px 10px; border: 1px solid var(--border-color); background: #fff; cursor: pointer; font-size: 12px; }
+.blog-reference-card { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(250px, .8fr); gap: 28px; margin: 0 0 48px; }
+.blog-reference-card-image img { width: 100%; aspect-ratio: 1.55 / 1; object-fit: cover; }
+.blog-reference-card-body { align-self: center; }
+.blog-reference-card-body > span { color: #888; font-size: 12px; text-transform: uppercase; }
+.blog-reference-card-body h2 { margin: 14px 0; font: 400 25px/1.3 var(--font-family-second); }
+.blog-reference-card-body p { color: #777; line-height: 1.7; }
+.blog-reference-card-body .btn-lamora-outline { display: inline-flex; margin-top: 8px; }
+@media (max-width: 800px) { .blog-reference-layout { grid-template-columns: 1fr; } .blog-reference-sidebar { order: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; } .blog-reference-card { grid-template-columns: 1fr; gap: 15px; } }
+@media (max-width: 520px) { .blog-category-banner nav { gap: 10px 18px; } .blog-reference-sidebar { grid-template-columns: 1fr; } }
